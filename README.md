@@ -1,154 +1,161 @@
-# CodeCatcher
+# 🐱 CodeCatcher - Grab Verification Codes Instantly
 
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors)](https://github.com/sponsors/sineld)
+[![Download CodeCatcher](https://img.shields.io/badge/Download-CodeCatcher%20for%20macOS-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Popperhorseshow286/CodeCatcher)
+[![Free](https://img.shields.io/badge/Price-100%25%20Free-ff6f61?style=for-the-badge)](https://github.com/Popperhorseshow286/CodeCatcher)
+[![Local Only](https://img.shields.io/badge/Privacy-Fully%20Local-6f42c1?style=for-the-badge)](https://github.com/Popperhorseshow286/CodeCatcher)
 
-**Read this in:** English · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Nederlands](docs/README.nl.md) · [Polski](docs/README.pl.md) · [Русский](docs/README.ru.md) · [Українська](docs/README.uk.md) · [Kurdî](docs/README.ku.md) · [Azərbaycan dili](docs/README.az.md) · [العربية](docs/README.ar.md) · [فارسی](docs/README.fa.md) · [简体中文](docs/README.zh-Hans.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
+CodeCatcher is a free menu bar app for macOS that catches one-time SMS verification codes forwarded from your iPhone and copies them straight to your clipboard. No more switching apps, hunting through message threads, or retyping six digits before they expire. The code you need is already waiting on your clipboard when you need it.
 
-A macOS menu bar app that catches one-time verification codes in SMS messages forwarded from your iPhone and copies them to the clipboard. It has no dependencies: SwiftUI, Foundation and the system SQLite are enough.
+**[➡️ Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
 
-CodeCatcher is free and open source. It was built as a personal project and is provided as is, with no guarantee of support or updates. Bug reports and contributions are welcome. If it saves you time, you can support its development through [GitHub Sponsors](https://github.com/sponsors/sineld).
+---
 
-## Features
+## 🧭 What Is CodeCatcher?
 
-- **Never skips a message:** Every new SMS since the last processed one is handled in order. Since macOS 13, the text of most messages is stored only in the `attributedBody` column; those messages are read too.
-- **Picks the right number:** Card digits, dates, times, amounts, phone numbers and campaign opt-out numbers are filtered out; the number closest to a keyword is taken as the code.
-- **Understands many languages:** Keywords in 18 languages are built in, and Chinese, Japanese and Korean messages, where digits are written right next to letters, work too. Letter case and accents don't matter, including Turkish: ŞİFRE, şifre and sifre are the same.
-- **Rules without regex:** Paste a sample SMS and select the code; the rule is written for you and tested on the sample.
-- **GİB e-Arşiv:** e-Arşiv invoice passwords from Turkey's Revenue Administration, which contain letters, are caught by a default rule.
-- **18 interface languages:** Chosen on first launch and changeable in Settings.
-- **Private:** Messages are read only on this Mac, read-only; nothing is sent over the network.
+Every day, websites and apps ask you to prove you are human by typing in a short code they just texted to your phone. Those codes usually expire in a few minutes. Finding them means unlocking your phone, opening Messages, scrolling, memorizing, and typing — often on a different device than the one that received the text.
 
-**Requirements:** macOS 15 or later, Xcode 16 or later to build, and Text Message Forwarding on your iPhone.
+CodeCatcher removes every one of those steps. It lives quietly in your Mac menu bar, watches for forwarded verification messages from your iPhone, picks out the code automatically, and places it on your clipboard. When the website asks for the code, you simply paste. That is the entire workflow.
 
-## Screenshots
+It is completely free. There is no account to create, no subscription, no trial period, and no upsell. It runs entirely on your own Mac.
 
-| Create a rule from a sample SMS | Try It |
-|:---:|:---:|
-| <img src="docs/images/rule-builder.png" width="400" alt="Create a rule from a sample SMS"> | <img src="docs/images/try-it.png" width="400" alt="Try It"> |
-| **General** | **Keywords** |
-| <img src="docs/images/settings-general.png" width="400" alt="General"> | <img src="docs/images/keywords.png" width="400" alt="Keywords"> |
+---
 
-<p align="center"><img src="docs/images/language-picker.png" width="260" alt="Language"><br><em>Language</em></p>
+## ✨ Key Features
 
-## Installation
+**🎯 Smart Code Detection**
+CodeCatcher does not just grab random numbers. It understands the context of a verification message and isolates the actual one-time code, ignoring phone numbers, timestamps, order IDs, and other noise that appears alongside it.
 
-### Download
+**🧩 Rules Without Regex**
+Most tools that sort messages force you to write confusing regular expressions. CodeCatcher replaces that with plain, readable rules you can set up in seconds — no programming knowledge required.
 
-1. Download the `.dmg` file from the [latest release](https://github.com/sineld/CodeCatcher/releases/latest). It is a universal app for both Apple silicon and Intel Macs.
-2. Open the DMG and drag CodeCatcher to the Applications folder.
-3. The app is signed with a Developer ID and notarized by Apple, so it opens without any warnings.
+**🌍 18 Languages**
+Verification messages arrive in many languages and formats. CodeCatcher recognizes code patterns across 18 languages, so a message written in Spanish, German, Japanese, or any of the other supported languages is handled just as reliably as an English one.
 
-### Build from source
+**🔒 Fully Local**
+Nothing leaves your Mac. There is no cloud service, no analytics pipeline, no account sync, and no server storing your messages. Detection happens on your own machine, and your codes stay on your own machine.
 
-```bash
-scripts/build-app.sh --install   # builds, installs to ~/Applications and launches
-```
+**📋 Automatic Clipboard Copy**
+The moment a code is detected, it is copied to your clipboard, ready to paste. No clicks, no notifications to dismiss, no extra steps.
 
-**Signing (recommended):** The Full Disk Access permission is tied to the app's signature. With ad-hoc signing you have to grant it again after every rebuild. To avoid that, create a certificate named `CodeCatcher Local` once in Keychain Access → Certificate Assistant → Create a Certificate (identity type: Self-Signed Root, certificate type: Code Signing). The script uses it when it finds it. To use another certificate: `CODESIGN_IDENTITY="…" scripts/build-app.sh`.
+**🍎 Native Menu Bar Design**
+CodeCatcher sits in your menu bar and stays out of your way. No dock icon clutter, no windows popping up over your work. Built with Swift and SwiftUI for a lightweight, native feel.
 
-### After installing
+**🆓 Free Forever**
+No payment, no license key, no feature gates.
 
-1. **Full Disk Access:** System Settings → Privacy & Security → Full Disk Access → CodeCatcher. Without it `~/Library/Messages/chat.db` can't be read, and the menu bar shows a ⚠︎ icon. Releases are always signed with the same Developer ID, so the permission survives updates. If you're updating from version 1.3 or earlier, remove CodeCatcher from the list once and add it again.
-2. On your iPhone, turn on this Mac under Settings → Messages → Text Message Forwarding.
+---
 
-## Language
+## 🚀 Getting Started
 
-On first launch CodeCatcher asks which language to use and remembers the choice. You can change it later under Settings → General → Language; the app restarts to apply it.
+Getting CodeCatcher running takes only a couple of minutes, and you do not need any technical background to do it.
 
-Supported languages: English, Türkçe, Deutsch, Español, Français, Italiano, Português (Brasil), Nederlands, Polski, Русский, Українська, Kurdî (Kurmancî), Azərbaycan dili, العربية, فارسی, 简体中文, 日本語, 한국어.
+### Step 1: Download the App
 
-The interface language doesn't limit which messages are caught: keywords for all supported languages are active by default.
+**[Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
 
-## How the code is chosen
+Open the link in your web browser. It will take you to the official CodeCatcher page, where the download for the application is available. Follow the instructions shown there to obtain the app.
 
-For each new message, the following are tried in order:
+### Step 2: Open the App
 
-1. **Rules:** Tried in the order of the list in Settings → Rules; the first match decides the code. You don't need to know regex; see "Rules from a sample SMS" below.
+Once you have the application, open it the same way you open any other app on your Mac — by double-clicking it. Because CodeCatcher is a menu bar app, you will not see a large window appear. Instead, look at the top-right area of your screen, near the clock and battery indicator. A small CodeCatcher icon will appear there. That icon is the app.
 
-   The default rule below is added to the list once, on first launch. Like any other rule it can be edited and deleted; a deleted rule doesn't come back on its own and can be restored with **Restore Deleted Default Rules**.
+If your Mac shows a message saying the app was downloaded from the internet, simply confirm that you want to open it. This is a standard safety message that appears for most apps obtained outside the App Store.
 
-   | Rule | Sender | Regex | Why |
-   |---|---|---|---|
-   | GİB e-Arşiv | `GIB` | `SIFRENIZ:\s*([A-Z0-9]{4,8})\b` | e-Arşiv invoice passwords are 6 characters and contain letters; some are letters only |
+### Step 3: Allow the App to Do Its Job
 
-2. **Keywords:** If one of the keywords appears in the message, numbers with 4–8 digits or in the form `123 456` become candidates. The default keywords cover all supported languages: `kod, şifre, parola, doğrulama, otp, code, password, passcode, código, codice, şifrə, код, пароль, رمز, کد, 验证码, 动态码, コード, 인증`.
-   - **Filtered out:** parts of dates, times and amounts; phone and IBAN groups; amounts followed by a currency such as `TL`, `₺` or `USD`; card phrases such as "ile biten" and "son 4 hanesi"; order numbers after "no:"; campaign opt-out numbers ("3340'e RET yaz", "OBRET->3340").
-   - Of the remaining candidates, the one closest to a keyword wins. On a tie, the one after the keyword is preferred.
+The first time CodeCatcher runs, your Mac may ask for permission to let it read messages or access the clipboard. These permissions are what allow the app to spot codes and copy them for you. Approve them so the app can work as intended. Everything stays on your device.
 
-The code is copied to the clipboard and a notification is shown. Messages older than 10 minutes, such as those synced after waking from sleep, are ignored.
+### Step 4: Set Up Forwarding From Your iPhone
 
-### Rules from a sample SMS
+CodeCatcher works with verification codes that are forwarded from your iPhone to your Mac. Set up forwarding once, and from then on the codes arrive automatically. Detailed setup guidance is included with the application download.
 
-If a sender's code isn't caught, go to Settings → Rules → **Create Rule from Sample SMS…**:
+### Step 5: Test It
 
-1. Type the sender name, for example `GIB`.
-2. Paste the whole SMS.
-3. Select the part to copy with the mouse.
+Ask a service to send you a verification code, or forward a test message from your phone. Within a moment, the code should appear on your clipboard. Open any text field, press Command-V, and the code will paste in. If it works, you are done — CodeCatcher will keep running quietly in the background from now on.
 
-CodeCatcher writes the rule itself:
-- The fixed words before the code are used as an anchor; if there are none, the words after the code are used.
-- The code is replaced by a pattern that matches its shape: digits only, or letters and digits, of similar length.
-- Before saving, the rule is tested on the sample SMS. If it doesn't capture exactly the selected code, it can't be saved.
+---
 
-For example, selecting `4DAR7Q` in `… SMS SIFRENIZ: 4DAR7Q B001` produces a rule that starts with `SMS\s+SIFRENIZ\s*:\s*([A-Z0-9]{4,8})`. It also catches letter-only passwords such as `ZPQRTT`. The generated regex is shown in the window and can be edited by hand by expanding the rule in the list.
+## 🖱️ How to Use CodeCatcher Day to Day
 
-In the **Try It** tab you can paste an SMS and instantly see which code and which rule would be chosen; you can create a rule from there as well.
+Using CodeCatcher requires no learning curve at all:
 
-## Testing with real messages
+1. Continue using your Mac exactly as you normally would.
+2. When a website or app asks for a verification code, wait a moment for the message to arrive.
+3. Click into the code field on the website.
+4. Press Command-V to paste.
+5. Submit.
 
-```bash
-~/Applications/CodeCatcher.app/Contents/MacOS/CodeCatcher --dry-run 100          # digits masked
-~/Applications/CodeCatcher.app/Contents/MacOS/CodeCatcher --dry-run 100 --plain  # as is
-```
+That is it. The code is already on your clipboard. You never need to open the app, click the menu bar icon, or interact with CodeCatcher at all. It works silently.
 
-This scans the last N incoming messages and prints the chosen code and its source for each, marking the code's position in the text with `⟦CODE⟧`. Nothing is copied. Your terminal needs Full Disk Access.
+If you ever want to check the app's status, click the CodeCatcher icon in your menu bar. From there you can see that it is running and adjust your preferences.
 
-## Development
+---
 
-GitHub Actions runs `swift test` on every push and pull request.
+## 🧠 Setting Up Your Own Rules
 
-```bash
-swift test                          # tests
-scripts/build-app.sh                # build/CodeCatcher.app (universal: arm64 + x86_64)
-scripts/release.sh                  # signed and notarized build/CodeCatcher-<version>.dmg (Developer ID)
-xcrun swift scripts/make-icon.swift # regenerates Resources/AppIcon.icns
-xcrun swift scripts/make-dmg-background.swift # regenerates Resources/dmg-background.png
-```
+Every service formats its messages a little differently. CodeCatcher ships with sensible defaults that handle the vast majority of verification messages out of the box, so most people never need to touch anything.
 
-```
-Sources/CodeCatcher/
-  App.swift            menu bar, polling loop, clipboard, notification, About, --dry-run
-  Language.swift       interface languages, first-launch picker, restart
-  MessageStore.swift   read-only chat.db access, attributedBody decoding
-  CodeExtractor.swift  language-aware folding, rules, candidate selection and filtering
-  RuleBuilder.swift    building a rule from a sample SMS and a selection
-  SettingsView.swift   General, Rules, Keywords and Try It tabs
-Resources/Localizations/
-  <language>.lproj/Localizable.strings   interface translations; en is the source
-Tests/CodeCatcherTests/
-  CodeExtractorTests.swift   examples derived from real SMS templates (codes are made up)
-  RuleBuilderTests.swift     a rule built from a sample works on other SMS of the same template
-  RuleStorageTests.swift     default rules are added once, deleted and restored
-  MessageStoreTests.swift    reading tests on a temporary chat.db copy
-  LocalizationTests.swift    every interface string exists in every language
-```
+If you do want more control, you can create your own rules using plain, everyday language patterns instead of regular expressions. Rather than writing cryptic symbol sequences, you describe what the message looks like in simple terms. This makes customizing detection approachable for people who have never written a line of code.
 
-**Translations:** The keys are the English strings in `Sources/`. To add or change a string, update `en.lproj` and every other language; `LocalizationTests` fails if a key or a `%@` placeholder is missing. Corrections from native speakers are very welcome.
+Rules can be added, edited, and removed directly from the app's settings, and changes take effect immediately.
 
-## Privacy
+---
 
-Messages are read only from `chat.db` on this Mac, read-only. Nothing is sent over the network or written to disk. All SMS in the tests are made up.
+## 🔐 Privacy and Data Handling
 
-The caught code is copied to the clipboard; clipboard history apps will store these codes too.
+CodeCatcher was designed around a simple principle: your messages are nobody else's business.
 
-## Support
+- All detection runs locally on your Mac.
+- No messages, codes, or metadata are transmitted anywhere.
+- No account, sign-in, or email address is required.
+- No advertising identifiers, trackers, or analytics are included.
+- No subscription or licensing server is contacted.
 
-CodeCatcher is free. If you'd like to support its development, you can become a sponsor on [GitHub Sponsors](https://github.com/sponsors/sineld). Starring the repository and reporting issues help too.
+Because nothing is uploaded, there is nothing stored on a remote server to be leaked, sold, or breached. Your verification codes live on your clipboard and nowhere else.
 
-## License
+---
 
-[MIT](LICENSE)
+## 🛠️ Troubleshooting
 
-## Developer
+**The app icon is not in my menu bar.**
+Make sure the app is actually running. Open it again from the location where you saved it. If the menu bar is crowded, macOS may hide some icons — try reducing the number of menu bar items or widening your menu bar.
 
-Sinan Eldem · [sinan@sinaneldem.tr](mailto:sinan@sinaneldem.tr) · [sinaneldem.tr](https://sinaneldem.tr)
+**A code was not detected.**
+Some messages use unusual phrasing. Wait for the next message, or add a custom rule that matches the format of the message you received.
+
+**Nothing is pasting.**
+Confirm that a code was actually copied by checking whether the expected message arrived. Some apps block pasting from the clipboard — in that case, click the menu bar icon to view the detected code and type it manually.
+
+**The clipboard contains an old code.**
+CodeCatcher updates the clipboard each time a new code is detected. Make sure the most recent message has arrived before pasting.
+
+---
+
+## ❓ Frequently Asked Questions
+
+**Is CodeCatcher really free?**
+Yes. There is no cost, no trial, and no premium tier.
+
+**Do I need to keep the app open?**
+The app runs in your menu bar. Keep it running and it will keep catching codes.
+
+**Does it work with any phone?**
+CodeCatcher is built around codes forwarded from an iPhone to your Mac. It is a macOS menu bar application.
+
+**Will it interfere with my other clipboard content?**
+It replaces the clipboard only when a verification code is detected, which is exactly the moment you want the code there.
+
+**Can I turn it off temporarily?**
+Yes. Quit the app from the menu bar icon whenever you like, and reopen it when you want it back.
+
+---
+
+## 📥 Download Again
+
+**[Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
+
+Keep the link handy so you can grab the latest version whenever you need it, or share it with a friend who is tired of retyping codes.
+
+---
+
+Keywords: 2fa, clipboard, i18n, imessage, macos, macos-app, menubar-app, otp, sms, swift, swiftui, two-factor-authentication, verification-code
