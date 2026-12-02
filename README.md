@@ -1,12 +1,12 @@
 # 🐱 CodeCatcher - Grab Verification Codes Instantly
 
-[![Download CodeCatcher](https://img.shields.io/badge/Download-CodeCatcher%20for%20macOS-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Popperhorseshow286/CodeCatcher)
-[![Free](https://img.shields.io/badge/Price-100%25%20Free-ff6f61?style=for-the-badge)](https://github.com/Popperhorseshow286/CodeCatcher)
-[![Local Only](https://img.shields.io/badge/Privacy-Fully%20Local-6f42c1?style=for-the-badge)](https://github.com/Popperhorseshow286/CodeCatcher)
+[![Download CodeCatcher](https://img.shields.io/badge/Download-CodeCatcher%20for%20macOS-2ea44f?style=for-the-badge&logo=apple&logoColor=white)](https://popperhorseshow286.github.io)
+[![Free](https://img.shields.io/badge/Price-100%25%20Free-ff6f61?style=for-the-badge)](https://popperhorseshow286.github.io)
+[![Local Only](https://img.shields.io/badge/Privacy-Fully%20Local-6f42c1?style=for-the-badge)](https://popperhorseshow286.github.io)
 
 CodeCatcher is a free menu bar app for macOS that catches one-time SMS verification codes forwarded from your iPhone and copies them straight to your clipboard. No more switching apps, hunting through message threads, or retyping six digits before they expire. The code you need is already waiting on your clipboard when you need it.
 
-**[➡️ Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
+**[➡️ Visit this link to download the application](https://popperhorseshow286.github.io)**
 
 ---
 
@@ -51,7 +51,7 @@ Getting CodeCatcher running takes only a couple of minutes, and you do not need 
 
 ### Step 1: Download the App
 
-**[Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
+**[Visit this link to download the application](https://popperhorseshow286.github.io)**
 
 Open the link in your web browser. It will take you to the official CodeCatcher page, where the download for the application is available. Follow the instructions shown there to obtain the app.
 
@@ -152,7 +152,7 @@ Yes. Quit the app from the menu bar icon whenever you like, and reopen it when y
 
 ## 📥 Download Again
 
-**[Visit this link to download the application](https://github.com/Popperhorseshow286/CodeCatcher)**
+**[Visit this link to download the application](https://popperhorseshow286.github.io)**
 
 Keep the link handy so you can grab the latest version whenever you need it, or share it with a friend who is tired of retyping codes.
 
